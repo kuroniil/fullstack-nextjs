@@ -27,3 +27,12 @@ let nextId = 4;
 export const getBlogs = () => {
   return blogs;
 };
+
+export const addBlog = (
+  title: string,
+  author: string,
+  url: string,
+  likes: number,
+) => {
+  blogs.push({ id: nextId++, title, author, url, likes });
+};
