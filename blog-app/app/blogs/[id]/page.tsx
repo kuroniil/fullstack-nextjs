@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getBlogById } from "../../services/blogs";
+import { incrementBlogLikes } from "../../actions/blogs";
 
 const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
@@ -11,12 +12,14 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
 
   return (
     <div>
-      <ul>
-        <li>Title: {blog.title}</li>
-        <li>Author: {blog.author}</li>
-        <li>Url: {blog.url}</li>
-        <li>Likes: {blog.likes}</li>
-      </ul>
+      <p>Title: {blog.title}</p>
+      <p>Author: {blog.author}</p>
+      <p>Url: {blog.url}</p>
+      <p>Likes: {blog.likes}</p>
+      <form action={incrementBlogLikes}>
+        <input type="hidden" name="id" value={blog.id} />
+        <button type="submit">Like</button>
+      </form>
     </div>
   );
 };
