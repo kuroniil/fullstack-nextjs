@@ -36,3 +36,7 @@ export const addBlog = (
 ) => {
   blogs.push({ id: nextId++, title, author, url, likes });
 };
+
+export const getBlogById = (id) => {
+  return blogs.find((blog) => id === blog.id);
+};
