@@ -19,3 +19,9 @@ export const incrementBlogLikes = async (formData: FormData) => {
   revalidatePath(`/blogs/${id}`);
   revalidatePath("/blogs");
 };
+
+export const applyFilter = async (formData: FormData) => {
+  const filterString = formData.get("filter");
+  revalidatePath("/blogs");
+  redirect(`/blogs?filter=${filterString}`);
+};

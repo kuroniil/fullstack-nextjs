@@ -1,8 +1,18 @@
 import Link from "next/link";
 import { getBlogs } from "../services/blogs";
+import { applyFilter } from "../actions/blogs";
 
-const Blogs = () => {
-  const blogs = getBlogs();
+const Blogs = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ filter: string }>;
+}) => {
+  const { filter } = await searchParams;
+  const allBlogs = getBlogs();
+  const blogs =
+    filter === undefined
+      ? allBlogs
+      : allBlogs.filter((blog) => blog.title.includes(filter));
 
   return (
     <div>
@@ -19,6 +29,11 @@ const Blogs = () => {
           </li>
         ))}
       </ul>
+      <form action={applyFilter}>
+        <label>Search by title</label>
+        <input type="text" name="filter" />
+        <button type="submit">Search</button>
+      </form>
     </div>
   );
 };
