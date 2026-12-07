@@ -1,10 +1,9 @@
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { db } from "../../db";
 import { blogs } from "../../db/schema";
 
 export const getBlogs = async () => {
-  const blogs = await db.query.blogs.findMany();
-  return blogs.sort((a, b) => b.likes - a.likes);
+  return await db.query.blogs.findMany({ orderBy: desc(blogs.likes) });
 };
 
 export const addBlog = async (
