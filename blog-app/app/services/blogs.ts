@@ -26,7 +26,7 @@ export const incrementLikes = async (blogId: number) => {
   if (blog) {
     await db
       .update(blogs)
-      .set({ likes: blog.likes + 1 })
+      .set({ likes: (blog?.likes || 0) + 1 })
       .where(eq(blogs.id, blogId));
   }
 };
