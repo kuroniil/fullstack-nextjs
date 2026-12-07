@@ -1,49 +1,33 @@
-const blogs = [
-  {
-    id: 1,
-    title: "React Server Components",
-    author: "Teppo",
-    url: "blogisivu.com",
-    likes: 433,
-  },
-  {
-    id: 2,
-    title: "Next.js",
-    author: "Seppo",
-    url: "blogisivu.com",
-    likes: 32,
-  },
-  {
-    id: 3,
-    title: "Dynamic rendering",
-    author: "Teppo",
-    url: "blogit.fi",
-    likes: 2,
-  },
-];
+import { eq } from "drizzle-orm";
+import { db } from "../../db";
+import { blogs } from "../../db/schema";
 
-let nextId = 4;
-
-export const getBlogs = () => {
+export const getBlogs = async () => {
+  const blogs = await db.query.blogs.findMany();
   return blogs.sort((a, b) => b.likes - a.likes);
 };
 
-export const addBlog = (
+export const addBlog = async (
   title: string,
   author: string,
   url: string,
   likes: number,
 ) => {
-  blogs.push({ id: nextId++, title, author, url, likes });
+  await db.insert(blogs).values({ title, author, url, likes });
 };
 
-export const getBlogById = (id: number) => {
-  return blogs.find((blog) => id === blog.id);
+export const getBlogById = async (id: number) => {
+  return db.query.blogs.findFirst({
+    where: eq(blogs.id, id),
+  });
 };
 
-export const incrementLikes = (blogId: number) => {
-  const blog = blogs.find((blog) => blogId === blog.id);
+export const incrementLikes = async (blogId: number) => {
+  const blog = await getBlogById(blogId);
   if (blog) {
-    blog.likes += 1;
+    await db
+      .update(blogs)
+      .set({ likes: blog.likes + 1 })
+      .where(eq(blogs.id, blogId));
   }
 };

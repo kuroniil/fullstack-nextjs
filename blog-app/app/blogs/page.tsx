@@ -8,7 +8,7 @@ const Blogs = async ({
   searchParams: Promise<{ filter: string }>;
 }) => {
   const { filter } = await searchParams;
-  const allBlogs = getBlogs();
+  const allBlogs = await getBlogs();
   const blogs =
     filter === undefined
       ? allBlogs
