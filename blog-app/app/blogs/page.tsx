@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { getBlogs } from "../services/blogs";
 
-const blogs = getBlogs();
-
 const Blogs = () => {
+  const blogs = getBlogs();
+
   return (
     <div>
       <h2>Blogs</h2>
