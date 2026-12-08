@@ -13,18 +13,26 @@ export const createBlog = async (
   if (!session) {
     redirect("/login");
   }
+
+  const errors = {};
+
   const title = formData.get("title") as string;
   if (!title || title.length < 5) {
-    return { error: "Title must be atleast 5 characters long" };
+    errors["title"] = "Title must be atleast 5 characters long";
   }
   const author = formData.get("author") as string;
   if (!author || author.length < 5) {
-    return { error: "Author name must be atleast 5 characters long" };
+    errors["author"] = "Author name must be atleast 5 characters long";
   }
   const url = formData.get("url") as string;
   if (!url || url.length < 5) {
-    return { error: "The URL must be atleast 5 characters long" };
+    errors["url"] = "The URL must be atleast 5 characters long";
   }
+
+  if (Object.keys(errors).length > 0) {
+    return { errors, values: { title, author, url } };
+  }
+
   await addBlog(title, author, url, 0);
   revalidatePath("/blogs");
   redirect("/blogs");
