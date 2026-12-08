@@ -1,4 +1,5 @@
 import { db } from "../../db";
+import { eq } from "drizzle-orm";
 import { blogs, users } from "../../db/schema";
 
 export const getUsers = async () => {
@@ -14,5 +15,12 @@ export const getUserById = async (id: number) => {
 export const getBlogsByUserId = async (userId: number) => {
   return db.query.blogs.findMany({
     where: eq(blogs.userId, userId),
+  });
+};
+
+export const getUserWithBlogs = async (username: string) => {
+  return db.query.users.findFirst({
+    where: eq(users.username, username),
+    with: { blogs: true },
   });
 };
