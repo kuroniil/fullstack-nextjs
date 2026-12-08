@@ -8,6 +8,20 @@
       "when": 1796651751675,
       "tag": "0000_jittery_archangel",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796730398532,
+      "tag": "0001_big_night_nurse",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796730759275,
+      "tag": "0002_icy_jack_murdock",
+      "breakpoints": true
     }
   ]
 }
