@@ -2,9 +2,19 @@
 
 import { useActionState } from "react";
 import { createBlog } from "../../actions/blogs";
+import { Errors, NewBlogState, FormState } from "@/types";
+
+const initialState: FormState = {
+  errors: {},
+  values: {
+    title: "",
+    author: "",
+    url: "",
+  },
+};
 
 const NewBlog = () => {
-  const [state, formAction] = useActionState(createBlog, { error: "" });
+  const [state, formAction] = useActionState(createBlog, initialState);
   return (
     <div>
       <h2>Create a new blog</h2>

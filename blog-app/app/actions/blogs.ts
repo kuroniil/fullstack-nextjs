@@ -4,17 +4,15 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { addBlog, incrementLikes } from "../services/blogs";
 import { auth } from "@/auth";
+import { Errors, FormState } from "@/types";
 
-export const createBlog = async (
-  prevState: { error: string },
-  formData: FormData,
-) => {
+export const createBlog = async (prevState: FormState, formData: FormData) => {
   const session = await auth();
   if (!session) {
     redirect("/login");
   }
 
-  const errors = {};
+  const errors: Errors = {};
 
   const title = formData.get("title") as string;
   if (!title || title.length < 5) {
