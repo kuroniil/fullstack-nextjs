@@ -1,11 +1,15 @@
+"use client";
+
+import { useActionState } from "react";
 import Link from "next/link";
 import { registerUser } from "../actions/users";
 
 export default function RegisterPage() {
+  const [state, formAction] = useActionState(registerUser, { error: "" });
   return (
     <div>
       <h2>Register</h2>
-      <form action={registerUser}>
+      <form action={formAction}>
         <div>
           <label>
             Username
@@ -24,7 +28,14 @@ export default function RegisterPage() {
             <input type="password" name="password" required />
           </label>
         </div>
+        <div>
+          <label>
+            Confirm password
+            <input type="password" name="confirm-password" required />
+          </label>
+        </div>
         <button type="submit">Register</button>
+        {state.error && <p style={{ color: "red" }}>{state.error}</p>}
       </form>
     </div>
   );
