@@ -6,7 +6,10 @@ import { addBlog, incrementLikes } from "../services/blogs";
 import { auth } from "@/auth";
 import { Errors, FormState } from "@/types";
 
-export const createBlog = async (prevState: FormState, formData: FormData) => {
+export const createBlog = async (
+  prevState: FormState,
+  formData: FormData,
+): Promise<FormState> => {
   const session = await auth();
   if (!session) {
     redirect("/login");
@@ -28,12 +31,12 @@ export const createBlog = async (prevState: FormState, formData: FormData) => {
   }
 
   if (Object.keys(errors).length > 0) {
-    return { errors, values: { title, author, url } };
+    return { success: false, errors, values: { title, author, url } };
   }
 
   await addBlog(title, author, url, 0);
   revalidatePath("/blogs");
-  redirect("/blogs");
+  return { success: true, errors, values: { title, author, url } };
 };
 
 export const incrementBlogLikes = async (formData: FormData) => {

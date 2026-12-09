@@ -14,6 +14,7 @@ export type NewBlogState = {
 };
 
 export type FormState = {
+  success: boolean;
   errors?: Errors;
   values: {
     title: string;
