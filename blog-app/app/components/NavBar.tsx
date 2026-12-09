@@ -7,7 +7,7 @@ export default function NavBar() {
   const { data: session } = useSession();
 
   return (
-    <nav>
+    <nav className="bg-gray-400 border rounded p-2">
       <Link href="/">Home</Link>
       {" | "}
       <Link href="/blogs">Blogs</Link>

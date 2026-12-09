@@ -16,12 +16,19 @@ const Blogs = async ({
 
   return (
     <div>
-      <h2>Blogs</h2>
+      <h2 className="text-2xl p-2">Blogs</h2>
+      <form action={applyFilter}>
+        <label className="font-bold p-2">Search by title</label>
+        <input type="text" name="filter" />
+        <button type="submit">Search</button>
+      </form>
       <ul>
         {blogs.map((blog) => (
-          <li key={blog.id} style={{ padding: "3%" }}>
-            <ul>
-              <Link href={`/blogs/${blog.id}`}>Title: {blog.title}</Link>
+          <li key={blog.id}>
+            <ul className="bg-gray-200 rounded p-2 m-3">
+              <Link className="font-bold" href={`/blogs/${blog.id}`}>
+                Title: {blog.title}
+              </Link>
               <li>Author: {blog.author}</li>
               <li>Url: {blog.url}</li>
               <li>Likes: {blog.likes}</li>
@@ -29,11 +36,6 @@ const Blogs = async ({
           </li>
         ))}
       </ul>
-      <form action={applyFilter}>
-        <label>Search by title</label>
-        <input type="text" name="filter" />
-        <button type="submit">Search</button>
-      </form>
     </div>
   );
 };

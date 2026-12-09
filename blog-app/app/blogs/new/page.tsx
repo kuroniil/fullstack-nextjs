@@ -29,52 +29,54 @@ const NewBlog = () => {
   }, [state.success, showNotification, router]);
 
   return (
-    <div>
-      <h2>Create a new blog</h2>
-      <form action={formAction}>
-        <div>
-          <label>
-            Title
-            <input
-              type="text"
-              name="title"
-              required
-              defaultValue={state.values?.title}
-            />
-          </label>
+    <div className="bg-gray-300 p-5 rounded">
+      <h2 className="text-2xl">Create a new blog</h2>
+      <form className="grid grid-cols-3 gap-1" action={formAction}>
+        <label className="mt-5 col-span-1 self-center">Title:</label>
+        <div className="col-span-2 mt-5">
+          <input
+            type="text"
+            name="title"
+            required
+            defaultValue={state.values?.title}
+            className="w-full"
+          />
           {state.errors?.title && (
             <p style={{ color: "red" }}>{state.errors?.title}</p>
           )}
         </div>
-        <div>
-          <label>
-            Author
-            <input
-              type="text"
-              name="author"
-              required
-              defaultValue={state.values?.author}
-            />
-          </label>
+        <label className="mt-5 col-span-1 self-center">Author:</label>
+        <div className="col-span-2 mt-5 ">
+          <input
+            type="text"
+            name="author"
+            required
+            defaultValue={state.values?.author}
+            className="w-full"
+          />
           {state.errors?.author && (
             <p style={{ color: "red" }}>{state.errors?.author}</p>
           )}
         </div>
-        <div>
-          <label>
-            Url
-            <input
-              type="text"
-              name="url"
-              required
-              defaultValue={state.values?.url}
-            />
-          </label>
+        <label className="mt-5 col-span-1 self-center">Url:</label>
+        <div className="col-span-2 mt-5">
+          <input
+            type="text"
+            name="url"
+            required
+            defaultValue={state.values?.url}
+            className="w-full"
+          />
           {state.errors?.url && (
             <p style={{ color: "red" }}>{state.errors?.url}</p>
           )}
         </div>
-        <button type="submit">Create</button>
+        <button
+          className="col-span-3 justify-self-end mt-5 bg-gray-400"
+          type="submit"
+        >
+          Create
+        </button>
       </form>
     </div>
   );
