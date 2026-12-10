@@ -27,14 +27,16 @@ const NewBlog = () => {
       router.push("/blogs");
     }
   }, [state.success, showNotification, router]);
-
   return (
     <div className="bg-gray-300 p-5 rounded">
       <h2 className="text-2xl">Create a new blog</h2>
       <form className="grid grid-cols-3 gap-1" action={formAction}>
-        <label className="mt-5 col-span-1 self-center">Title:</label>
+        <label htmlFor="title" className="mt-5 col-span-1 self-center">
+          Title
+        </label>
         <div className="col-span-2 mt-5">
           <input
+            id="title"
             type="text"
             name="title"
             required
@@ -45,9 +47,12 @@ const NewBlog = () => {
             <p style={{ color: "red" }}>{state.errors?.title}</p>
           )}
         </div>
-        <label className="mt-5 col-span-1 self-center">Author:</label>
+        <label htmlFor="author" className="mt-5 col-span-1 self-center">
+          Author
+        </label>
         <div className="col-span-2 mt-5 ">
           <input
+            id="author"
             type="text"
             name="author"
             required
@@ -58,9 +63,12 @@ const NewBlog = () => {
             <p style={{ color: "red" }}>{state.errors?.author}</p>
           )}
         </div>
-        <label className="mt-5 col-span-1 self-center">Url:</label>
+        <label htmlFor="url" className="mt-5 col-span-1 self-center">
+          URL
+        </label>
         <div className="col-span-2 mt-5">
           <input
+            id="url"
             type="text"
             name="url"
             required
@@ -72,6 +80,7 @@ const NewBlog = () => {
           )}
         </div>
         <button
+          data-testid="create-blog-button"
           className="col-span-3 justify-self-end mt-5 bg-gray-400"
           type="submit"
         >

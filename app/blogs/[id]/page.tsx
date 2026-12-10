@@ -31,11 +31,13 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
     .includes(Number(id));
 
   return (
-    <div className="bg-gray-200 rounded p-3">
-      <h2 className="text-2xl">Title: {blog.title}</h2>
-      <p>Author: {blog.author}</p>
-      <p>Url: {blog.url}</p>
-      <p>Likes: {blog.likes}</p>
+    <div data-testid="blog-detail" className="bg-gray-200 rounded p-3">
+      <h2 data-testid="blog-title" className="text-2xl">
+        Title: {blog.title}
+      </h2>
+      <p data-testid="blog-author">Author: {blog.author}</p>
+      <p>{blog.url}</p>
+      <p>{blog.likes} likes</p>
       <div className="flex justify-end">
         <form action={incrementBlogLikes}>
           <input type="hidden" name="id" value={blog.id} />
@@ -46,7 +48,11 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
         {!blogInReadingList && (
           <form action={addToReadingList}>
             <input type="hidden" name="id" value={blog.id} />
-            <button className="bg-green-300" type="submit">
+            <button
+              data-testid="add-to-reading-list-button"
+              className="bg-green-300"
+              type="submit"
+            >
               Add to reading list
             </button>
           </form>

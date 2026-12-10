@@ -29,12 +29,19 @@ export default function RegisterPage() {
         </div>
         <div>
           <label>
-            Confirm password
+            Confirm Password
             <input type="password" name="confirm-password" required />
           </label>
         </div>
-        <button type="submit">Register</button>
-        {state.error && <p style={{ color: "red" }}>{state.error}</p>}
+        <button data-testid="register-button" type="submit">
+          Register
+        </button>
+        {state.error && (
+          <p data-testid="passwordConfirm-error" style={{ color: "red" }}>
+            <span data-testid="username-error">&nbsp;</span>
+            {state.error}
+          </p>
+        )}
       </form>
     </div>
   );

@@ -10,20 +10,20 @@ export default function NavBar() {
     <nav className="navbar text-gray-200 font-bold bg-gray-400 border rounded p-2 flex items-center justify-between w-full">
       <Link href="/">Home</Link>
       <div className="flex items-center gap-4">
-        <Link href="/blogs">Blogs</Link>
-        <Link href="/users">Users</Link>
+        <Link href="/blogs">blogs</Link>
+        <Link href="/users">users</Link>
         {session ? (
           <>
             <Link href="/blogs/new">Create new</Link>
-            <Link href="/me">Me</Link>
+            <Link href="/me">me</Link>
             <button className="bg-gray-500" onClick={() => signOut()}>
               Logout
             </button>
           </>
         ) : (
           <>
-            <Link href="/login">Login</Link>
-            <Link href="/register">Register</Link>
+            <Link href="/login">login</Link>
+            <Link href="/register">register</Link>
           </>
         )}
       </div>
