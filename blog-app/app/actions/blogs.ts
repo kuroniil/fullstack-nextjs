@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { addBlog, incrementLikes } from "../services/blogs";
+import { addBlog, incrementLikes, blogToReadingList } from "../services/blogs";
 import { auth } from "@/auth";
 import { Errors, FormState } from "@/types";
 
@@ -42,6 +42,13 @@ export const createBlog = async (
 export const incrementBlogLikes = async (formData: FormData) => {
   const id = Number(formData.get("id"));
   await incrementLikes(id);
+  revalidatePath(`/blogs/${id}`);
+  revalidatePath("/blogs");
+};
+
+export const addToReadingList = async (formData: FormData) => {
+  const id = Number(formData.get("id"));
+  await blogToReadingList(id);
   revalidatePath(`/blogs/${id}`);
   revalidatePath("/blogs");
 };
