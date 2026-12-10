@@ -8,7 +8,7 @@ export default function RegisterPage() {
   const [state, formAction] = useActionState(registerUser, { error: "" });
   return (
     <div>
-      <h2>Register</h2>
+      <h2 className="text-2xl">Register</h2>
       <form action={formAction}>
         <div>
           <label>
