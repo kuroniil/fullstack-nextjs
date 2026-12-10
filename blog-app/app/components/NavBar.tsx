@@ -7,27 +7,26 @@ export default function NavBar() {
   const { data: session } = useSession();
 
   return (
-    <nav className="bg-gray-400 border rounded p-2">
+    <nav className="navbar text-gray-200 font-bold bg-gray-400 border rounded p-2 flex items-center justify-between w-full">
       <Link href="/">Home</Link>
-      {" | "}
-      <Link href="/blogs">Blogs</Link>
-      {" | "}
-      <Link href="/users">Users</Link>
-      {" | "}
-      {session ? (
-        <>
-          <Link href="/blogs/new">Create new</Link>
-          {" | "}
-          <em>{session.user?.name} logged in</em>{" "}
-          <button onClick={() => signOut()}>Logout</button>
-        </>
-      ) : (
-        <>
-          <Link href="/login">Login</Link>
-          {" | "}
-          <Link href="/register">Register</Link>
-        </>
-      )}
+      <div className="flex items-center gap-4">
+        <Link href="/blogs">Blogs</Link>
+        <Link href="/users">Users</Link>
+        {session ? (
+          <>
+            <Link href="/blogs/new">Create new</Link>
+            <Link href="/me">Me</Link>
+            <button className="bg-gray-500" onClick={() => signOut()}>
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            <Link href="/login">Login</Link>
+            <Link href="/register">Register</Link>
+          </>
+        )}
+      </div>
     </nav>
   );
 }

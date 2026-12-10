@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { db } from "../../db";
 import { users } from "../../db/schema";
+import { eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 
 export const registerUser = async (
   prevState: { error: string },
@@ -37,4 +39,15 @@ export const registerUser = async (
   }
 
   redirect("/login");
+};
+
+export const generateToken = async (formData: FormData) => {
+  const username = formData.get("username") as string;
+  const token = crypto.randomUUID();
+  await db
+    .update(users)
+    .set({ token: token })
+    .where(eq(users.username, username));
+  console.log("token set for user", username, token);
+  revalidatePath("/me");
 };

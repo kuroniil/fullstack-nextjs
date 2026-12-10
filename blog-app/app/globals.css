@@ -33,8 +33,12 @@ button:hover {
   cursor: pointer;
 }
 
+.navbar a {
+  text-decoration: none;
+}
+
 a {
-  @apply underline;
+  text-decoration: underline;
 }
 
 body {

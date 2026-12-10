@@ -10,10 +10,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className="m-2 min-h-screen bg-background text-foreground flex justify-evenly"
-    >
+    <html lang="en" className="min-h-screen bg-background text-foreground">
       <body>
         <AuthSessionProvider>
           <NotificationProvider>

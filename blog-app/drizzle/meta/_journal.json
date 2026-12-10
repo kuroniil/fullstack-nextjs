@@ -29,6 +29,13 @@
       "when": 1796738660769,
       "tag": "0003_shocking_speed_demon",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796899996504,
+      "tag": "0004_hesitant_madripoor",
+      "breakpoints": true
     }
   ]
 }
