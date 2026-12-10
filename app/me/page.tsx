@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { getCurrentUser } from "../services/session";
 import { getReadingListByUser } from "../services/users";
 import { generateToken, setBlogAsRead } from "../actions/users";
