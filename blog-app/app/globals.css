@@ -22,9 +22,11 @@
 @layer base {
   input,
   textarea,
-  button,
   select {
     @apply border border-black rounded-md px-3 py-1;
+  }
+  button {
+    @apply rounded-md px-3 py-1;
   }
 }
 

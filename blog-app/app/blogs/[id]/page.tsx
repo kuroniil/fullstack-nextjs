@@ -29,10 +29,7 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const blogInReadingList = readingList
     ?.map((e) => e.blog.id)
     .includes(Number(id));
-  console.log(
-    readingList?.map((e) => e.id),
-    id,
-  );
+
   return (
     <div className="bg-gray-200 rounded p-3">
       <h2 className="text-2xl">Title: {blog.title}</h2>

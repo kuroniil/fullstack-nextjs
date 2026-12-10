@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { db } from "../../db";
-import { users } from "../../db/schema";
+import { readingList, users } from "../../db/schema";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
@@ -49,5 +49,14 @@ export const generateToken = async (formData: FormData) => {
     .set({ token: token })
     .where(eq(users.username, username));
   console.log("token set for user", username, token);
+  revalidatePath("/me");
+};
+
+export const setBlogAsRead = async (formData: FormData) => {
+  const readingListEntryId = formData.get("readingListEntryId") as string;
+  await db
+    .update(readingList)
+    .set({ read: true })
+    .where(eq(readingList.id, Number(readingListEntryId)));
   revalidatePath("/me");
 };
