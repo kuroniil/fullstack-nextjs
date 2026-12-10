@@ -53,6 +53,7 @@ export const generateToken = async (formData: FormData) => {
 };
 
 export const setBlogAsRead = async (formData: FormData) => {
+  // important comment
   const readingListEntryId = formData.get("readingListEntryId") as string;
   await db
     .update(readingList)
